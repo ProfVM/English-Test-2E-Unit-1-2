@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>English Class Test unit 1-2</title>
+
+    <meta http-equiv="Content-Type" content="text/html; CHARSET=Windows-1252">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="Author" content="Made with QuizFaber 4.1.9">
+    <meta name="generator" content="QuizFaber 4.1.9">
+    <meta name="keywords" content="quiz">
+    <meta name="description" content="English Test Class 2E unit 1-2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, user-scalable=no" />
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+    <script src="../scripts/error.js"></script>
+    <script src="../scripts/definitions.js"></script>
+    <script src="../scripts/security.js"></script>
+    <script src="../scripts/cookie.js"></script>
+    <script src="../scripts/storage.js"></script>
+    <script src="../scripts/time.js"></script>
+    <script src="../scripts/valuation.js"></script>
+    <script src="../scripts/navigation.js"></script>
+    <script src="../scripts/utility.js"></script>
+    <script src="../scripts/engine.js"></script>
+    <script src="../scripts/recovery.js"></script>
+    <script src="../scripts/view.js"></script>
+    <script src="../scripts/matching.js"></script>
+    <script src="../scripts/lightbox.js"></script>
+    <script src="../scripts/bootoast.min.js"></script>
+
+    <script src="../scripts/page.js"></script>
+    
+
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/layout.css">
+    <link rel="stylesheet" href="../styles/lightbox.css">
+    <link rel="stylesheet" href="../styles/bootoast.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    
+
+</head>
+<body>
+
+    <div class="header qf-statusbar-class" id="idTopBar">
+        <div class="row">
+            <div class="col-sm-3 col-xs-12 text-left text-xs-center"><span class="label_topbar_clock" id="idClock"></span></div>
+            <div class="col-sm-2 col-xs-3 text-center text-xs-left" id="idDivCorrectAnswer"><span class="label_topbar nowrap">correct</span> <span id="idCorrectAnswers" class="badge"></span> </div>
+            <div class="col-sm-2 col-xs-3 text-center text-xs-left" id="idDivWrongAnswer"><span class="label_topbar nowrap">wrong</span> <span id="idWrongAnswers" class="badge"></span> </div>
+            <div class="col-sm-2 col-xs-3 text-center text-xs-left" id="idDivToBeAnswered"><span class="label_topbar nowrap">to be answered</span> <span id="idToBeAnswered" class="badge"></span> </div>
+            <div class="col-sm-3 col-xs-3 text-right">
+                <button id="idBtnPrintQuiz" type="button" class="btn btn-primary btn_topbar" onclick="onPrintQuizButtonClick()" style="display:none">PRINT</button>
+                <button id="idBtnGoToResults" type="button" class="btn btn-primary btn_topbar" onclick="onQuizResultsButtonClick()" style="display:none">Quiz Result</button>
+                <button id="idBtnRetire" type="button" class="btn btn-warning btn_topbar" onclick="onAbandonButtonClick()" style="display:none">Retire</button>
+                <button id="idBtnSavePartial" type="button" class="btn btn-primary btn_topbar" onclick="onSavePartialButtonClick()" style="display:none" data-toggle="popover" data-trigger="focus" data-placement="left" data-content="Salvataggio...">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="qst_menu"></div>
+
+    <div class="container">
+
+        <div class="jumbotron qf-jumbotron-class" id="idQuizHeader">
+
+            <div class="row">
+                <div class="col-md-3" id="idQuizHeaderLogo">
+                    <div id="idQuizHeaderLogoImg"></div>
+                </div>
+                <div class="col-md-9" id="idQuizHeaderText">
+                    <h1 id="idQuizTitle"></h1>
+                    <p class="lead">
+                        <span id="idQuizDescription"></span>
+                    <p id="idQuizProfile" style="display:none">
+                        <button type="button" class="btn btn-info" data-toggle="collapse" data-target="#idQuizProfileInfo">More info</button>
+                        <div id="idQuizProfileInfo" class="collapse">
+                            <ul class="list-group">
+                                <li class="list-group-item"><strong>Author</strong><span class="pull-right" id="idAuthor"></span></li>
+                                <li class="list-group-item"><strong>Argument</strong><span class="pull-right" id="idArgument"></span></li>
+                                <li class="list-group-item"><strong>Company</strong><span class="pull-right" id="idCompany"></span></li>
+                                <li class="list-group-item"><strong>Date</strong><span class="pull-right" id="idDate"></span></li>
+                            </ul>
+                        </div>
+                    </p>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div id="divErrorGlobal" class="alert alert-danger alert-dismissible fade in" style="display:none">
+            <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+            <strong>Error</strong> <span id="idErrorMsgGlobal"></span>
+        </div>
+        <div id="divWarningGlobal" class="alert alert-warning alert-dismissible fade in" style="display:none">
+            <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+            <strong>Watch out!</strong> <span id="idWarningMsgGlobal" />
+        </div>
+
+        <div id="allPanelsId" class="qf-panel-all-questions-class">
+
+            <div class="panel panel-default" id="idQuizResultsPanelTop" style="display:none">
+                <div class="panel-body">
+                    <button type="button" class="btn btn-primary center-block" id="btnGotoResults" onclick="onQuizResultsButtonClick()">Quiz Result</button>
+                </div>
+            </div>
+
+            <div class="panel panel-default" id="idVerifyPanelTop" style="display:none">
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-sm-10" style="padding-top:8px;">
+                            Al termine del quiz premi il pulsante 'VERIFICA' qui' a fianco
+                        </div>
+                        <div class="col-sm-2">
+                            <button type="button" class="btn btn-primary pull-right" id="btnVerify" onclick="PrintAskVerifyQuest()">Verifica</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="well" id="idSectionTextIntro" style="display:none"><span><SPAN style="font-family:Bilbo-hand-Bold;"></SPAN><SPAN style="font-size:16;">ATTENZIONE! COMPLETARE TUTTI GLI SPAZI DEL QUIZ PER POTER SALVARE E STAMPARE.</SPAN></span></div>
+
+            <div class="panel panel-primary qf-panel-question-class" id="idPanel1" ><div class="panel-heading qf-panel-question-heading-class" ><a name="linkQst1" class="anchor" ></a><b>question 1</b></div><div class="panel-body qf-panel-question-body-class" ><div id="divSuccess0" class="alert alert-success alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Correct answer</div>
+<div id="divFail0" class="alert alert-danger alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Wrong answer</div>
+<div id="divPartiallyCorrect0" class="alert alert-warning alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Partially correct answer</div>
+<div id="divInfo0" class="alert alert-info alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Answer completed</div>
+<div id="divWarning0" class="alert alert-warning alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> <strong>Watch out!</strong> <span id="idWarningMsg0" ></span></div>
+<div id="divError0" class="alert alert-danger alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> <strong>Error</strong> <span id="idErrorMsg0" ></span></div>
+<p><span class="class_qst_format text_full_width"><span style="font-size:16;"><b><span style="font-size:17;">1. Complete the rules </span></b> <i>Fill in the blanks to complete the general rules.(7)</i></span></span></p><form><p><span class="quiz_answer_class"><p><b><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">1. Present Perfect Simple</span></b><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;"> </span></p>    <p style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">We use the present perfect simple to talk about actions or experiences that (1) <input id="idGap1_0" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> at an (2) <input id="idGap1_1" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> time before now. Form: have/has + (3) <input id="idGap1_2" type="text" class="qf-gap-class qf-gap-input-class" size="20" maxlength="500" />. Signal words: ever, never, already, (4) <input id="idGap1_3" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />, (5) <input id="idGap1_4" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />, (6) <input id="idGap1_5" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />, (7) <input id="idGap1_6" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />.</span></p>    <p>&nbsp;</p></span></p></form>
+</div></div>
+<div class="panel panel-primary qf-panel-question-class" id="idPanel2" ><div class="panel-heading qf-panel-question-heading-class" ><a name="linkQst2" class="anchor" ></a><b>question 2</b></div><div class="panel-body qf-panel-question-body-class" ><div id="divSuccess1" class="alert alert-success alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Correct answer</div>
+<div id="divFail1" class="alert alert-danger alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Wrong answer</div>
+<div id="divPartiallyCorrect1" class="alert alert-warning alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Partially correct answer</div>
+<div id="divInfo1" class="alert alert-info alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Answer completed</div>
+<div id="divWarning1" class="alert alert-warning alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> <strong>Watch out!</strong> <span id="idWarningMsg1" ></span></div>
+<div id="divError1" class="alert alert-danger alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> <strong>Error</strong> <span id="idErrorMsg1" ></span></div>
+<p><span class="class_qst_format text_full_width"><span style="font-size:16;"><b><span style="font-size:17;">2.Complete the rules </span></b> <i>Fill in the blanks to complete the general rules.(7)</i></span></span></p><form><p><span class="quiz_answer_class"><p style="text-align:justify;"><b><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">2. Present Perfect Continuous: </span></b></p>    <p style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">We use the present perfect continuous to emphasize the (8) <input id="idGap2_0" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> of an action or that it has been happening over a (9) <input id="idGap2_1" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> of time. Form: have/has + (10) <input id="idGap2_2" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> + (11) <input id="idGap2_3" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />. Signal words: for, (12) <input id="idGap2_4" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />, all day, (13) <input id="idGap2_5" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />, (14) <input id="idGap2_6" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />.</span></p>    <p>&nbsp;</p></span></p></form>
+</div></div>
+<div class="panel panel-primary qf-panel-question-class" id="idPanel3" ><div class="panel-heading qf-panel-question-heading-class" ><a name="linkQst3" class="anchor" ></a><b>question 3</b></div><div class="panel-body qf-panel-question-body-class" ><div id="divSuccess2" class="alert alert-success alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Correct answer</div>
+<div id="divFail2" class="alert alert-danger alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Wrong answer</div>
+<div id="divPartiallyCorrect2" class="alert alert-warning alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Partially correct answer</div>
+<div id="divInfo2" class="alert alert-info alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Answer completed</div>
+<div id="divWarning2" class="alert alert-warning alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> <strong>Watch out!</strong> <span id="idWarningMsg2" ></span></div>
+<div id="divError2" class="alert alert-danger alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> <strong>Error</strong> <span id="idErrorMsg2" ></span></div>
+<p><span class="class_qst_format text_full_width"><span style="font-size:16;"><b><span style="font-size:17;">3.Complete the rules </span></b> <i>Fill in the blanks to complete the general rules.(6)</i></span></span></p><form><p><span class="quiz_answer_class"><p style="text-align:justify;"><b><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">3. Past Simple: </span></b></p>    <p style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">We use the past simple for actions that happened at a (15) <input id="idGap3_0" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> time in the past. Regular verbs: add -ed; irregular verbs: change the (16) <input id="idGap3_1" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> form. Signal words: (17) <input id="idGap3_2" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />, (18) <input id="idGap3_3" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />, (19) <input id="idGap3_4" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />, (20) <input id="idGap3_5" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> (use year 2010)</span></p>    <p>&nbsp;</p></span></p></form>
+</div></div>
+<div class="panel panel-primary qf-panel-question-class" id="idPanel4" ><div class="panel-heading qf-panel-question-heading-class" ><a name="linkQst4" class="anchor" ></a><b>question 4</b></div><div class="panel-body qf-panel-question-body-class" ><div id="divSuccess3" class="alert alert-success alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Correct answer</div>
+<div id="divFail3" class="alert alert-danger alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Wrong answer</div>
+<div id="divPartiallyCorrect3" class="alert alert-warning alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Partially correct answer</div>
+<div id="divInfo3" class="alert alert-info alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Answer completed</div>
+<div id="divWarning3" class="alert alert-warning alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> <strong>Watch out!</strong> <span id="idWarningMsg3" ></span></div>
+<div id="divError3" class="alert alert-danger alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> <strong>Error</strong> <span id="idErrorMsg3" ></span></div>
+<p><span class="class_qst_format text_full_width"><span style="font-size:16;"><b><span style="font-size:17;">4.Complete the rules </span></b> <i>Fill in the blanks to complete the general rules.(5)</i></span></span></p><form><p><span class="quiz_answer_class"><p style="text-align:justify;"><b><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">4. Past Continuous: </span></b></p>    <p style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">We use the past continuous to describe an action that was (21) <input id="idGap4_0" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> at a specific moment in the past, often interrupted by a shorter action in past simple. Form: was/were + (22) <input id="idGap4_1" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />.  Signal words: (23) <input id="idGap4_2" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />, (24) <input id="idGap4_3" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />, (25) <input id="idGap4_4" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> etc.</span></p>    <p>&nbsp;</p></span></p></form>
+</div></div>
+<div class="panel panel-primary qf-panel-question-class" id="idPanel5" ><div class="panel-heading qf-panel-question-heading-class" ><a name="linkQst5" class="anchor" ></a><b>question 5</b></div><div class="panel-body qf-panel-question-body-class" ><div id="divSuccess4" class="alert alert-success alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Correct answer</div>
+<div id="divFail4" class="alert alert-danger alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Wrong answer</div>
+<div id="divPartiallyCorrect4" class="alert alert-warning alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Partially correct answer</div>
+<div id="divInfo4" class="alert alert-info alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Answer completed</div>
+<div id="divWarning4" class="alert alert-warning alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> <strong>Watch out!</strong> <span id="idWarningMsg4" ></span></div>
+<div id="divError4" class="alert alert-danger alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> <strong>Error</strong> <span id="idErrorMsg4" ></span></div>
+<p><span class="class_qst_format text_full_width"><span style="font-size:16;"><b><span style="font-size:17;">5-6.Complete the rules </span></b> <i>Fill in the blanks to complete the general rules.(8)</i></span></span></p><form><p><span class="quiz_answer_class"><p style="text-align:justify;"><b><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">5. Used To: </span></b></p>    <p style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">We use used to to talk about (26) <input id="idGap5_0" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> or (27) <input id="idGap5_1" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> in the past.</span></p>    <p style="text-align:justify;"><b><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">6. Defining Relative Clauses: </span></b></p>    <p style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">A defining relative clause gives essential information about a (28) <input id="idGap5_2" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />. We use relative pronouns such as (29) <input id="idGap5_3" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />, (30) <input id="idGap5_4" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />, (31) <input id="idGap5_5" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />, (32) <input id="idGap5_6" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />, (33) <input id="idGap5_7" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />.</span></p>    <p>&nbsp;</p></span></p></form>
+</div></div>
+<div class="panel panel-primary qf-panel-question-class" id="idPanel6" ><div class="panel-heading qf-panel-question-heading-class" ><a name="linkQst6" class="anchor" ></a><b>question 6</b></div><div class="panel-body qf-panel-question-body-class" ><div id="divSuccess5" class="alert alert-success alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Correct answer</div>
+<div id="divFail5" class="alert alert-danger alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Wrong answer</div>
+<div id="divPartiallyCorrect5" class="alert alert-warning alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Partially correct answer</div>
+<div id="divInfo5" class="alert alert-info alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Answer completed</div>
+<div id="divWarning5" class="alert alert-warning alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> <strong>Watch out!</strong> <span id="idWarningMsg5" ></span></div>
+<div id="divError5" class="alert alert-danger alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> <strong>Error</strong> <span id="idErrorMsg5" ></span></div>
+<p><span class="class_qst_format text_full_width"><span style="font-size:16;"><b><span style="font-size:17;">6.Complete the rules </span></b> <i>Fill in the blanks to complete the general rules.(6)</i></span></span></p><form><p><span class="quiz_answer_class"><p style="text-align:justify;"><b><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">7. Question Tags: </span></b></p>    <p style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">We use question tags to check (34) <input id="idGap6_0" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> or ask for (35) <input id="idGap6_1" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />.</span><br>    <span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">If the sentence is positive, the tag is (36) <input id="idGap6_2" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />; if negative, the tag is (37) <input id="idGap6_3" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />. For question tags we use (38) <input id="idGap6_4" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> in the stating sentence. If the stating sentence does not have it, we use the (39) <input id="idGap6_5" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> <input id="idGap6_6" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />.</span></p>    <p>&nbsp;</p></span></p></form>
+</div></div>
+<div class="panel panel-primary qf-panel-question-class" id="idPanel7" ><div class="panel-heading qf-panel-question-heading-class" ><a name="linkQst7" class="anchor" ></a><b>question 7</b></div><div class="panel-body qf-panel-question-body-class" ><div id="divSuccess6" class="alert alert-success alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Correct answer</div>
+<div id="divFail6" class="alert alert-danger alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Wrong answer</div>
+<div id="divPartiallyCorrect6" class="alert alert-warning alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Partially correct answer</div>
+<div id="divInfo6" class="alert alert-info alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Answer completed</div>
+<div id="divWarning6" class="alert alert-warning alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> <strong>Watch out!</strong> <span id="idWarningMsg6" ></span></div>
+<div id="divError6" class="alert alert-danger alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> <strong>Error</strong> <span id="idErrorMsg6" ></span></div>
+<p><span class="class_qst_format text_full_width"><span style="font-size:16;"><b><span style="font-size:17;">7.Complete the rules </span></b> <i>Fill in the blanks to complete the general rules.(3)</i></span></span></p><form><p><span class="quiz_answer_class"><p style="text-align:justify;"><b><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">8. Indefinite Pronouns: </span></b></p>    <p style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">Indefinite pronouns refer to unspecified people or things. They are compound words formed from the partitive articles some, any, no and (40) <input id="idGap7_0" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> plus the words thing, body, (41) <input id="idGap7_1" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> and (42) <input id="idGap7_2" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />.</span></p>    <p>&nbsp;</p></span></p></form>
+</div></div>
+<div class="panel panel-primary qf-panel-question-class" id="idPanel8" ><div class="panel-heading qf-panel-question-heading-class" ><a name="linkQst8" class="anchor" ></a><b>question 8</b></div><div class="panel-body qf-panel-question-body-class" ><div id="divSuccess7" class="alert alert-success alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Correct answer</div>
+<div id="divFail7" class="alert alert-danger alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Wrong answer</div>
+<div id="divPartiallyCorrect7" class="alert alert-warning alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Partially correct answer</div>
+<div id="divInfo7" class="alert alert-info alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Answer completed</div>
+<div id="divWarning7" class="alert alert-warning alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> <strong>Watch out!</strong> <span id="idWarningMsg7" ></span></div>
+<div id="divError7" class="alert alert-danger alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> <strong>Error</strong> <span id="idErrorMsg7" ></span></div>
+<p><span class="class_qst_format text_full_width"><b>Complete the sentences with the correct tense or structure. </b><br><i>Past simple, Past continuous, Present perfect, Present perfect continuous, Used to and Question tags(16)</i></span></p><form><p><span class="quiz_answer_class"><ol>     <li><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">All my friends are invited to the party, <input id="idGap8_0" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> is welcome.</span></li>     <li><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">Has <input id="idGap8_1" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> seen my keys?</span></li>     <li><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">How long <input id="idGap8_2" type="text" class="qf-gap-class qf-gap-input-class" size="20" maxlength="500" /> (you/wait) for the bus?</span></li>     <li><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">I <input id="idGap8_3" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> (live) in Paris when I was a child.</span></li>     <li><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">I <input id="idGap8_4" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> (read) three books this month.</span></li>     <li><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">I don&#39;t know <input id="idGap8_5" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> in this room.</span></li>     <li><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">I don&#39;t like books <input id="idGap8_6" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> are too difficult to read.</span></li>     <li><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">She <input id="idGap8_7" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> (not like) vegetables when she was young.</span></li>     <li><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">She <input id="idGap8_8" type="text" class="qf-gap-class qf-gap-input-class" size="20" maxlength="500" /> (work) here since 2015.</span></li>     <li><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">She isn</span><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">t coming tonight, <input id="idGap8_9" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />?</span></li>     <li><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">The man <input id="idGap8_10" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />lives next door is a doctor.</span></li>     <li><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">They <input id="idGap8_11" type="text" class="qf-gap-class qf-gap-input-class" size="20" maxlength="500" /> (not finish) their homework yet.</span></li>     <li><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">They can speak Spanish, <input id="idGap8_12" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />?</span></li>     <li><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">We <input id="idGap8_13" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> (play) football every Saturday when we were kids.</span></li>     <li><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">While I <input id="idGap8_14" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> (walk) home yesterday, it <input id="idGap8_15" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> (start) to rain.</span></li>     <li><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">You&#39;ve met my brother, <input id="idGap8_16" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />?</span></li>      </ol>    <p>&nbsp;</p></span></p></form>
+</div></div>
+<div class="panel panel-primary qf-panel-question-class" id="idPanel9" ><div class="panel-heading qf-panel-question-heading-class" ><a name="linkQst9" class="anchor" ></a><b>question 9</b></div><div class="panel-body qf-panel-question-body-class" ><div id="divSuccess8" class="alert alert-success alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Correct answer</div>
+<div id="divFail8" class="alert alert-danger alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Wrong answer</div>
+<div id="divPartiallyCorrect8" class="alert alert-warning alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Partially correct answer</div>
+<div id="divInfo8" class="alert alert-info alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Answer completed</div>
+<div id="divWarning8" class="alert alert-warning alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> <strong>Watch out!</strong> <span id="idWarningMsg8" ></span></div>
+<div id="divError8" class="alert alert-danger alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> <strong>Error</strong> <span id="idErrorMsg8" ></span></div>
+<p class="class_before_after_qst_format" ><span><B><SPAN style="font-size:16;">Complete the text with the missing words and put the verbs in brackets in the correct tense (38)</SPAN></B></span></p>
+<p><span class="class_qst_format text_full_width"><b>A Busy Saturday Morning</b><i>(38)</i></span></p><form><p><span class="quiz_answer_class"><p style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">It </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">1</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_0" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> (be) a sunny Saturday morning, and Sarah </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">2</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_1" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> (wake up) early to start her weekend chores. First, she </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">3</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_2" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> the beds and then grabbed her </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">4. </span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;"><input id="idGap9_3" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> <input id="idGap9_4" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> to hoover the carpet in the living room. She noticed that some crumbs had fallen on the </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">5</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_5" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />, so she also </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">6</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_6" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> (sweep) it and </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">7</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_7" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> it afterwards. Sarah </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">8</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_8" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> (do) the laundry since 9 a.m., and then she </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">9</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_9" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> (hang out) the </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">10</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_10" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />. She </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">11</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_11" type="text" class="qf-gap-class qf-gap-input-class" size="20" maxlength="500" /> (already/do) the washing-up, but she still needs to load the </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">12</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_12" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> with the breakfast plates. While she </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">13</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_13" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> (iron) the shirts, her electric </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">14</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_14" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> boiled for her morning tea.</span></p>    <p style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">In the kitchen, Sarah</span><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">s apartment was filled with the hum of appliances: the </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">15</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_15" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> brewing, the </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">16</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_16" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> mixing fruit for smoothies, and the </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">17</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_17" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> warming leftover pizza. She occasionally checked the </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">18</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_18" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> and controlled the volume with the </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">19</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_19" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />. Her MP3 player </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">20</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_20" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> (play) soft jazz, and the CD player, </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">21</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_21" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> (whose / who / where / which) was given to her by her grandmother, added an extra layer of music. Yesterday, she </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">22</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">.<input id="idGap9_22" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> (take out) the </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">23</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_23" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> when she </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">24</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_24" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> (notice) that the toaster was broken. &quot;I&#39;ll have to fix it,&quot; she </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">25</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_25" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> (think), &quot;or it will be useless, won&#39;t it?&quot; After finishing her </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">26</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_26" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />, Sarah sat down to manage her finances. She </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">27</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_27" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> (spend) her pocket money on clothes when she was a teenager, but now she tries to </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">28</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_28" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> for a new smartwatch. She checked her </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">29</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_29" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> account and realized she had spent too much last month, including paying </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">30</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_30" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> for groceries and using her debit card for some overpriced items. She even remembered that she had borrowed a few </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">31</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_31" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> from her roommate and still owes him. Sarah decided to make a bank </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">32</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_32" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> to cover a few bills. She noted which items were damaged and needed replacing and which were </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">33</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_33" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" />. Some clothes she bought on </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">34</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_34" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> were reasonable, but others had been </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">35</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_35" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> and almost useless. She promised herself not to waste money on bargains that weren</span><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">t really necessary. Finally, she </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">36</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_36" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> the table, took out the rubbish, and made herself a cup of coffee. &quot;Has </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">37</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_37" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> seen my scissors?&quot; she wondered, because she needed them to open a new packet of tea. Although she felt broke, she knew that by saving regularly, she could soon afford the things she wanted. After all, being </span><b style="text-align:justify;"><span style="background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">38</span></b><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">. <input id="idGap9_38" type="text" class="qf-gap-class qf-gap-input-class" size="10" maxlength="500" /> didn</span><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">t come overnight</span><span style="text-align:justify;background-color:#FFFFFF;font-family:Times New Roman;font-size:16pt;">it required discipline, careful spending, and a little bit of luck.</span></p>    <p>&nbsp;</p></span></p></form>
+</div></div>
+<div class="panel panel-primary qf-panel-question-class" id="idPanel10" ><div class="panel-heading qf-panel-question-heading-class" ><a name="linkQst10" class="anchor" ></a><b>question 10</b></div><div class="panel-body qf-panel-question-body-class" ><div id="divSuccess9" class="alert alert-success alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Correct answer</div>
+<div id="divFail9" class="alert alert-danger alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Wrong answer</div>
+<div id="divPartiallyCorrect9" class="alert alert-warning alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Partially correct answer</div>
+<div id="divInfo9" class="alert alert-info alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> Answer completed</div>
+<div id="divWarning9" class="alert alert-warning alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> <strong>Watch out!</strong> <span id="idWarningMsg9" ></span></div>
+<div id="divError9" class="alert alert-danger alert-dismissible fade in" style="display:none" ><a class="close" data-dismiss="alert" aria-label="close" >&times;</a> <strong>Error</strong> <span id="idErrorMsg9" ></span></div>
+<p><span class="class_qst_format text_full_width"><b>Write a short text  about your scool career. Use Past Simple and Continuous, Present Perfect Simple and Continuous, Used To</b><br><span style="font-size:28;"><i><b>My Schhol Career</b> (4)</i></span></span></p><form><div class="form-group" ><label for="comment9" style="float:right" ></label><textarea class="form-control class_openans_text_format qf-openans-class" rows="5" maxlength="65535" id="comment9" ></textarea></div></form>
+</div></div>
+
+
+            <div class="well" id="idSectionTextEpilogue" style="display:none"></div>
+
+
+            <div class="panel panel-default" id="idQuizResultsPanelBottom" style="display:none">
+                <div class="panel-body">
+                    <button type="button" class="btn btn-primary center-block" onclick="onQuizResultsButtonClick()">Quiz Result</button>
+                </div>
+            </div>
+
+            <div class="panel panel-default" id="idVerifyPanelBottom" style="display:none">
+                <div class="panel-body">
+                    <span>Al termine del quiz premi il pulsante 'VERIFICA' qui' a fianco</span>
+                    <button type="button" class="btn btn-primary pull-right" onclick="PrintAskVerifyQuest()">Verifica</button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Modal notification -->
+    <div id="idModalNotification" class="modal fade" role="dialog" data-keyboard="false" data-backdrop="static">
+        <div class="modal-dialog">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Information</h4>
+                </div>
+                <div class="modal-body">
+                    <p id="idModalNotificationText"></p>
+                </div>
+                <div class="modal-footer">
+                    <button id="idModalNotificationCloseButton" type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modal confirmation -->
+    <div id="idModalConfirmation" class="modal fade" role="dialog" data-keyboard="false" data-backdrop="static">
+        <div class="modal-dialog">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Confirmation</h4>
+                </div>
+                <div class="modal-body">
+                    <p id="idModalConfirmationText"></p>
+                </div>
+                <div class="modal-footer">
+                    <button id="idModalConfirmationYesButton" type="button" data-dismiss="modal" class="btn btn-primary">Yes</button>
+                    <button id="idModalConfirmationNoButton" type="button" data-dismiss="modal" class="btn">No</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sounds -->
+    <audio id="idCorrectAnswerSound" src="" />
+    <audio id="idWrongAnswerSound" src="" />
+    <audio id="idPartiallyCorrectAnswerSound" src="" />
+    <audio loop muted autoplay id="idBackgroundSound" src="" />
+
+    <script>
+        var header = $('#idTopBar');
+        // Get the offset position of the top bar
+        var sticky = header.offset();
+
+        // Add the sticky class to the header when you reach its scroll position. Remove "sticky" when you leave the scroll position
+        function PageOnScroll() {
+            if (window.pageYOffset > sticky.top) {
+                header.addClass("sticky");
+            }
+            else {
+                header.removeClass("sticky");
+            }
+        }
+    </script>
+</body>
+</html>
